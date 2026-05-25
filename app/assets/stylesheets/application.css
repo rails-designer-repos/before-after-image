@@ -1,10 +1,49 @@
-/*
- * This is a manifest file that'll be compiled into application.css.
- *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
- */
+.compare {
+  position: relative;
+  overflow: clip;
+  user-select: none;
+
+  img {
+    display: block;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  .before,
+  .after {
+    position: absolute;
+    inset: 0;
+  }
+
+  .after { clip-path: inset(0 0 0 50%); }
+
+  .slider {
+    position: absolute;
+    top: 0; bottom: 0; left: 50%;
+    width: 4px;
+    background: rgb(255 255 255 / .25);
+    cursor: ew-resize;
+    z-index: 1;
+
+    &::before,
+    &::after {
+      position: absolute;
+      top: 50%; left: 50%;
+      translate: -50% -50%;
+    }
+
+    &::before {
+      content: "";
+      width: 40px; height: 40px;
+      background: white;
+      border-radius: 50%;
+    }
+
+    &::after {
+      content: "↔";
+      font-size: 16px;
+      color: #333;
+    }
+  }
+}
